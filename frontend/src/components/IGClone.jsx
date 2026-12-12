@@ -17,6 +17,7 @@ import {
   Plus,
   Repeat2,
   Search,
+  UserPlus,
   Send,
   Sparkles,
   User,
@@ -772,40 +773,37 @@ export default function IGClone({ reels, onExtracted }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[390px] overflow-hidden rounded-t-2xl bg-white text-slate-900 shadow-2xl sm:rounded-2xl"
+            className="w-full max-w-[390px] overflow-hidden rounded-t-3xl bg-[#1c1c1e] text-white shadow-2xl sm:rounded-3xl"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setShareReel(null)
-                  setShareSearch('')
-                }}
-                className="rounded-full p-1 text-slate-900 hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-              <span className="text-base font-extrabold text-slate-900">Share Reel</span>
-              <span className="w-7" />
+            {/* Grab handle + title */}
+            <div className="pb-2 pt-2">
+              <div className="mx-auto h-1 w-10 rounded-full bg-zinc-500" />
+              <p className="pt-3 text-center text-sm font-semibold text-zinc-300">Share Reel</p>
             </div>
 
-            {/* Search Input */}
-            <div className="px-4 pb-3">
-              <div className="flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2">
-                <Search className="h-4 w-4 text-slate-400" />
+            {/* Search + add people */}
+            <div className="flex items-center gap-3 px-4 pb-4">
+              <div className="flex flex-1 items-center gap-2 rounded-full bg-[#2c2c2e] px-4 py-2.5">
+                <Search className="h-4 w-4 text-zinc-400" />
                 <input
                   type="text"
                   value={shareSearch}
                   onChange={(e) => setShareSearch(e.target.value)}
                   placeholder="Search"
-                  className="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
+                  className="w-full bg-transparent text-sm text-white placeholder-zinc-400 focus:outline-none"
                 />
               </div>
+              <button
+                type="button"
+                aria-label="Add people"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#2c2c2e] text-white hover:bg-[#3a3a3c]"
+              >
+                <UserPlus className="h-5 w-5" />
+              </button>
             </div>
 
             {(dmToast || extracting || error) && (
-              <div className="mx-4 mb-2 rounded-xl bg-slate-100 px-3 py-2 text-xs">
+              <div className="mx-4 mb-3 rounded-xl bg-[#2c2c2e] px-3 py-2 text-xs">
                 {extracting ? (
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 font-bold text-[#FF4D3D]">
@@ -827,7 +825,7 @@ export default function IGClone({ reels, onExtracted }) {
             )}
 
             {/* 4-Column Friends & Groups Grid */}
-            <div className="grid max-h-[280px] grid-cols-4 gap-x-2 gap-y-4 overflow-y-auto px-4 pb-4">
+            <div className="grid max-h-[320px] grid-cols-3 gap-x-4 gap-y-5 overflow-y-auto px-6 pb-4">
               {[
                 { name: '@bucketlistt', isBot: true },
                 { name: 'Rishikesh Gang', init: 'RG', bg: 'bg-amber-600' },
@@ -858,16 +856,16 @@ export default function IGClone({ reels, onExtracted }) {
                       <img
                         src={bucketlisttIcon}
                         alt="@bucketlistt"
-                        className="h-14 w-14 rounded-full border border-slate-200 object-cover transition group-hover:scale-105"
+                        className="h-24 w-24 rounded-full object-cover transition group-hover:scale-105"
                       />
                     ) : (
                       <div
-                        className={`flex h-14 w-14 items-center justify-center rounded-full ${c.bg} text-xs font-bold text-white transition group-hover:scale-105`}
+                        className={`flex h-24 w-24 items-center justify-center rounded-full ${c.bg} text-xl font-bold text-white transition group-hover:scale-105`}
                       >
                         {c.init}
                       </div>
                     )}
-                    <span className="w-full truncate text-[11px] leading-tight text-slate-800">
+                    <span className="line-clamp-2 w-full text-sm leading-tight text-white">
                       {c.name}
                     </span>
                   </button>
@@ -875,7 +873,7 @@ export default function IGClone({ reels, onExtracted }) {
             </div>
 
             {/* App icon row, mirrors the phone share sheet */}
-            <div className="flex items-start justify-between gap-2 overflow-x-auto border-t border-slate-200 px-4 py-4">
+            <div className="no-scrollbar flex items-start gap-5 overflow-x-auto border-t border-white/10 px-5 py-5">
               <button
                 type="button"
                 onClick={() => {
@@ -884,7 +882,7 @@ export default function IGClone({ reels, onExtracted }) {
                 }}
                 className="flex w-16 shrink-0 flex-col items-center gap-1.5"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366] shadow-sm">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366]">
                   <svg viewBox="0 0 32 32" className="h-8 w-8 fill-white" aria-hidden="true">
                     <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.51L3 29l6.68-1.71A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.48 18.23c-.31.88-1.82 1.68-2.52 1.78-.65.1-1.47.14-2.38-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.73-.19-.26-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.48 1.01-.48h.73c.23 0 .55-.09.86.66.31.76 1.06 2.61 1.15 2.8.09.19.16.41.03.66-.13.26-.19.41-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.38.99 1.63 2.13 2.64 1.46 1.3 2.7 1.7 3.08 1.89.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.31.86-.19.35.13 2.22 1.05 2.6 1.24.38.19.63.28.73.44.09.16.09.92-.22 1.8z" />
                   </svg>
@@ -900,7 +898,7 @@ export default function IGClone({ reels, onExtracted }) {
                 <img
                   src={bucketlisttIcon}
                   alt="bucketlistt"
-                  className="h-14 w-14 rounded-2xl border border-slate-200 object-cover shadow-sm"
+                  className="h-14 w-14 rounded-full object-cover"
                 />
                 <span className="text-xs font-semibold text-slate-800">bucketlistt</span>
               </button>
@@ -910,7 +908,7 @@ export default function IGClone({ reels, onExtracted }) {
                 onClick={() => setDmToast('Opening Instagram…')}
                 className="flex w-16 shrink-0 flex-col items-center gap-1.5"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#FEDA75] via-[#FA7E1E] via-[#D62976] to-[#962FBF] shadow-sm">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[#FEDA75] via-[#FA7E1E] via-[#D62976] to-[#962FBF]">
                   <svg viewBox="0 0 24 24" className="h-8 w-8 fill-none stroke-white" strokeWidth="2" aria-hidden="true">
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
@@ -928,14 +926,14 @@ export default function IGClone({ reels, onExtracted }) {
                 }}
                 className="flex w-16 shrink-0 flex-col items-center gap-1.5"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-800 shadow-sm hover:bg-slate-200">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#2c2c2e] text-white hover:bg-[#3a3a3c]">
                   <Link2 className="h-6 w-6" />
                 </div>
                 <span className="text-xs font-semibold text-slate-800">Copy Link</span>
               </button>
             </div>
 
-            <div className="border-t border-slate-200 px-4 pb-4 pt-3">
+            <div className="border-t border-white/10 px-4 pb-5 pt-3">
               <button
                 type="button"
                 onClick={() => runExtraction({ reel_id: shareReel.id, source_channel: 'app_share' })}
